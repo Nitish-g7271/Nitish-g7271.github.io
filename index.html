@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G Nitish | Finance and Analytics Portfolio</title>
+<meta name="description" content="G Nitish, MBA Finance student at PES University: valuation, financial analysis, taxation and data research projects.">
+<style>
+  :root { --bg:#070b14; --panel:#0f1626; --ink:#eef2fb; --muted:#9aa7c0; --line:#22304d; --gold:#f2c14e; --teal:#3ee0b8; --blue:#6c8cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { background:var(--bg); color:var(--ink); font:17px/1.65 system-ui, "Segoe UI", sans-serif; overflow-x:hidden; }
+  .wrap { max-width:1100px; margin:0 auto; padding-left:22px; padding-right:22px; }
+  a { color:var(--teal); text-decoration:none; }
+  a:focus-visible, input:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  #bar { position:fixed; inset:0 auto auto 0; height:3px; width:0; background:linear-gradient(90deg,var(--teal),var(--gold)); z-index:20; }
+  nav { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(7,11,20,.72); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; padding-top:14px; padding-bottom:14px; }
+  nav span { display:flex; gap:20px; font-size:.95rem; }
+  nav span a { color:var(--muted); } nav span a:hover { color:var(--ink); }
+  header { position:relative; min-height:88vh; display:flex; align-items:center; isolation:isolate; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+  .eyebrow { color:var(--teal); font-size:.82rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700; }
+  h1 { font:700 clamp(2.6rem,8vw,5.6rem)/1.04 Georgia, serif; margin:18px 0 22px; max-width:13ch; }
+  .shine { background:linear-gradient(100deg,var(--teal),var(--blue),var(--gold),var(--teal)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 9s linear infinite; }
+  @keyframes shine { to { background-position:-300% 0; } }
+  header p.lead { color:var(--muted); max-width:56ch; font-size:1.12rem; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .btn { padding:13px 24px; border-radius:99px; border:1px solid var(--line); color:var(--ink); font-weight:600; transition:transform .2s, border-color .2s; }
+  .btn:hover { transform:translateY(-3px); border-color:var(--teal); }
+  .btn.solid { background:linear-gradient(100deg,var(--teal),var(--blue)); color:#04111a; border:0; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:18px; background:var(--panel); margin-top:-40px; position:relative; }
+  .stats div { padding:24px; text-align:center; }
+  .stats div + div { border-left:1px solid var(--line); }
+  .stats b { display:block; font:700 2.6rem/1.1 Georgia, serif; color:var(--gold); font-variant-numeric:tabular-nums; }
+  .stats span { color:var(--muted); font-size:.88rem; }
+  section { padding-top:100px; }
+  h2 { font:700 clamp(1.8rem,4vw,2.7rem)/1.15 Georgia, serif; margin:8px 0 34px; }
+  .case { display:grid; grid-template-columns:1.15fr 1fr; gap:34px; background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:36px; margin-bottom:26px; position:relative; overflow:hidden; }
+  .case::before { content:""; position:absolute; inset:0; background:radial-gradient(420px circle at var(--x,-500px) var(--y,-500px), rgba(62,224,184,.12), transparent 70%); pointer-events:none; }
+  .case > * { position:relative; min-width:0; }
+  h3 { font:700 1.45rem/1.3 Georgia, serif; margin:6px 0 14px; }
+  .meta { color:var(--muted); font-size:.88rem; }
+  .case ul.points { margin-left:18px; color:#cbd5ea; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin-top:20px; }
+  .tags li { border:1px solid var(--line); border-radius:99px; padding:3px 13px; font-size:.82rem; color:var(--muted); }
+  .viz { border:1px solid var(--line); border-radius:16px; background:#0a1020; padding:24px; align-self:center; }
+  .viz h4 { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; }
+  .hbar { margin-bottom:16px; }
+  .hbar p { display:flex; justify-content:space-between; font-size:.9rem; margin-bottom:6px; }
+  .track { height:12px; border-radius:99px; background:#1a2540; overflow:hidden; }
+  .track i { display:block; height:100%; width:var(--w); border-radius:99px; background:linear-gradient(90deg,var(--teal),var(--blue)); transition:width 1.4s cubic-bezier(.2,.8,.2,1) .2s; }
+  .js .reveal:not(.in) .track i { width:0; }
+  .flow { list-style:none; counter-reset:s; }
+  .flow li { counter-increment:s; display:flex; gap:14px; align-items:center; padding:10px 0; }
+  .flow li::before { content:counter(s); flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--teal); color:var(--teal); font-size:.85rem; }
+  .big { display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:center; }
+  .big div { border:1px solid var(--line); border-radius:12px; padding:18px 8px; }
+  .big b { display:block; font:700 2rem Georgia, serif; color:var(--gold); }
+  .big span { color:var(--muted); font-size:.82rem; }
+  .lab { display:grid; grid-template-columns:1fr 1.2fr; gap:30px; background:linear-gradient(145deg,#101a30,#0b1120); border:1px solid var(--line); border-radius:22px; padding:36px; }
+  .lab > * { min-width:0; }
+  label { display:block; margin-bottom:18px; font-size:.92rem; }
+  label span { display:flex; justify-content:space-between; }
+  output { color:var(--gold); font-weight:700; font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--teal); }
+  #ev { font:700 clamp(2.4rem,6vw,3.8rem)/1.1 Georgia, serif; color:var(--teal); font-variant-numeric:tabular-nums; }
+  .scroll { overflow-x:auto; margin-top:18px; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; text-align:center; }
+  th, td { padding:8px 6px; border:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; }
+  td.now { outline:2px solid var(--gold); outline-offset:-2px; font-weight:700; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; transition:transform .25s, border-color .25s; }
+  .card:hover { transform:translateY(-5px); border-color:var(--blue); }
+  .card h3 { font-size:1.1rem; } .card p { color:var(--muted); font-size:.93rem; }
+  .time { border-left:2px solid var(--line); padding-left:28px; }
+  .time div { position:relative; padding-bottom:30px; }
+  .time div::before { content:""; position:absolute; left:-36px; top:7px; width:14px; height:14px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 5px rgba(62,224,184,.15); }
+  .cta { text-align:center; margin-top:100px; padding:60px 24px; border-radius:24px; background:linear-gradient(120deg,rgba(62,224,184,.14),rgba(108,140,255,.16)); border:1px solid var(--line); }
+  .cta h2 { margin-bottom:8px; } .cta .btns { justify-content:center; }
+  footer { padding:40px 22px 50px; text-align:center; color:var(--muted); font-size:.9rem; }
+  .js .reveal { opacity:0; transform:translateY(34px); transition:opacity .8s, transform .8s; }
+  .js .reveal.in { opacity:1; transform:none; }
+  @media (max-width:820px) {
+    .case, .lab { grid-template-columns:1fr; padding:24px; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .stats div:nth-child(3) { border-left:0; }
+    .stats div:nth-child(n+3) { border-top:1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before { animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="wrap"><strong>G Nitish</strong><span><a href="#work">Work</a><a href="#lab">DCF lab</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span></div></nav>
+
+<header>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">MBA Finance · Analytics Minor · PES University, Bengaluru</p>
+    <h1>Finance questions, <span class="shine">answered with data.</span></h1>
+    <p class="lead">I work on valuation, financial statement analysis, taxation and data-driven research, with Excel, Python, R and Power BI.</p>
+    <div class="btns">
+      <a class="btn solid" href="#work">Explore my work</a>
+      <a class="btn" href="#lab">Try my DCF lab</a>
+      <a class="btn" href="https://github.com/Nitish-g7271">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats reveal">
+    <div><b data-count="322">322</b><span>firm-years in hospital study</span></div>
+    <div><b data-count="46">46</b><span>companies in valuation model</span></div>
+    <div><b data-count="30">30</b><span>firms in tax research</span></div>
+    <div><b data-count="190">190</b><span>observations in FDI panel</span></div>
+  </div>
+
+  <section id="work">
+    <p class="eyebrow">Selected work</p>
+    <h2>Research and projects</h2>
+
+    <article class="case reveal">
+      <div>
+        <p class="meta">PES University · August 2026</p>
+        <h3>Valuation Methodologies Across Different Growth Stages</h3>
+        <ul class="points">
+          <li>Classified 14 Indian IPO companies (2021 to 2024), including Zomato, Paytm, Nykaa and Delhivery, into four growth stages using SEBI Red Herring Prospectuses</li>
+          <li>Built a 6-sheet Excel workbook (46 companies, 500+ data points) with live multiples and a simplified FCFF-based DCF for 5 profitable companies</li>
+          <li>EV/Revenue was the only multiple that applied across all growth stages</li>
+        </ul>
+        <ul class="tags"><li>Excel</li><li>DCF</li><li>EV/Revenue</li><li>EV/EBITDA</li><li>P/E</li></ul>
+      </div>
+      <div class="viz">
+        <h4>Range of EV/Revenue by stage</h4>
+        <div class="hbar"><p><span>Early Growth</span><output>31.4x</output></p><div class="track"><i style="--w:100%"></i></div></div>
+        <div class="hbar"><p><span>Maturity</span><output>6.0x</output></p><div class="track"><i style="--w:19.1%"></i></div></div>
+        <p class="meta">The range was far wider for early-growth companies than for mature ones.</p>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div>
+        <p class="meta">Independent research · FY2015 to FY2026</p>
+        <h3>Operating Leverage and Margin Dynamics in Listed Indian Hospitals</h3>
+        <ul class="points">
+          <li>23-page research paper covering 37 companies and 322 firm-years, using a dataset built from Capitaline Plus</li>
+          <li>Logged every data correction, including merger-year distortions and reporting gaps</li>
+        </ul>
+        <ul class="tags"><li>R (plm)</li><li>Python</li><li>pandas</li><li>Fixed effects</li></ul>
+      </div>
+      <div class="viz">
+        <h4>Research pipeline</h4>
+        <ol class="flow">
+          <li>Build the dataset and log corrections</li>
+          <li>Automate the data pipeline in Python</li>
+          <li>Estimate firm fixed-effects regressions</li>
+          <li>Run a placebo test</li>
+          <li>Check 8 robustness specifications</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div>
+        <p class="meta">PES University · FY2023-24 and FY2024-25</p>
+        <h3>Corporate Taxation Research</h3>
+        <ul class="points">
+          <li>Compared the financials of 30 NSE/BSE-listed manufacturing and services companies in Python</li>
+          <li>Used t-tests, Mann-Whitney U tests and correlation analysis</li>
+          <li>Documented tax-regime adoption (Sections 115BAA and 115BAB) and reviewed 8 judicial precedents</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Hypothesis testing</li><li>Tax law</li></ul>
+      </div>
+      <div class="viz">
+        <h4>Significant sector differences</h4>
+        <div class="big">
+          <div><b>p=0.001</b><span>Deferred Tax Ratio</span></div>
+          <div><b>p=0.031</b><span>Capital Intensity</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div>
+        <p class="meta">PES University · With Laxmisha R H · Guided by Prof. Ajay Masand</p>
+        <h3>Determinants of FDI Inflows in BRICS+ Countries</h3>
+        <ul class="points">
+          <li>Built a panel across 10 economies (2005 to 2024) from World Bank WDI and WGI data</li>
+          <li>Selected a fixed effects model with the Hausman test and applied cluster-robust standard errors</li>
+        </ul>
+        <ul class="tags"><li>Panel data</li><li>World Bank WDI</li><li>WGI</li></ul>
+      </div>
+      <div class="viz">
+        <h4>What drove FDI inflows</h4>
+        <div class="big">
+          <div><b>Trade</b><span>openness was significant</span></div>
+          <div><b>Law</b><span>rule of law was significant</span></div>
+        </div>
+      </div>
+    </article>
+
+    <h2 style="margin-top:60px">More work</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <p class="meta">Marketing analytics · Secondary research</p>
+        <h3>Data-Driven Decision Culture and Marketing Performance</h3>
+        <p>Compared ten published studies on whether a data-driven culture helps turn analytics capability into marketing results. The link is well supported in logic and partly in evidence, but not yet directly established.</p>
+      </div>
+      <div class="card reveal">
+        <p class="meta">Term paper · US Taxation</p>
+        <h3>An Uncertain Cushion: Sales Tax Reliance and State Revenue Volatility</h3>
+        <p>Tested across 50 US states whether heavier reliance on sales tax softened revenue falls in the 2001, 2007–09 and 2020 recessions, using Census quarterly data. None of the three estimates was clearly different from zero.</p>
+      </div>
+      <div class="card reveal">
+        <p class="meta">Financial Analytics</p>
+        <h3>Testing Carhart Four-Factor Stability in Indian Asset Pricing</h3>
+        <p>Bai-Perron multiple-break tests on IIM Ahmedabad factor data, 1993 to 2025. The instability in momentum loadings centred on momentum's own 2000 crash rather than general market crises.</p>
+      </div>
+      <div class="card reveal">
+        <p class="meta">Database Management Systems</p>
+        <h3>Integrity Constraints in Transactional Databases</h3>
+        <p>441 controlled test runs on MySQL 8.4, comparing database constraints with application-level checks for duplicate payments, orphan orders and overselling.</p>
+      </div>
+      <div class="card reveal">
+        <p class="meta">X-Culture global team project</p>
+        <h3>EnglishHelper: Industry and Competition Analysis</h3>
+        <p>A five-member international team recommended Indonesia as the next market after comparing four countries. I wrote the legal, political and institutional environment section.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab">
+    <p class="eyebrow">Interactive</p>
+    <h2>DCF lab: move the assumptions</h2>
+    <div class="lab reveal">
+      <div>
+        <label><span>Current free cash flow (₹ crore) <output id="o-f"></output></span><input type="range" id="f" min="50" max="1000" step="10" value="200"></label>
+        <label><span>Growth, years 1 to 5 <output id="o-g"></output></span><input type="range" id="g" min="0" max="30" step="1" value="12"></label>
+        <label><span>Discount rate (WACC) <output id="o-w"></output></span><input type="range" id="w" min="9" max="18" step="0.5" value="12"></label>
+        <label><span>Terminal growth <output id="o-t"></output></span><input type="range" id="t" min="2" max="6" step="0.5" value="4"></label>
+        <p class="meta">A teaching example with made-up inputs, not a valuation of any company or investment advice.</p>
+      </div>
+      <div>
+        <p class="meta">Implied enterprise value</p>
+        <p id="ev" aria-live="polite"></p>
+        <p class="meta" id="share"></p>
+        <div class="scroll"><table id="grid"></table></div>
+        <p class="meta">Sensitivity in ₹ crore: WACC down the side, terminal growth across the top.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="eyebrow">Toolkit</p>
+    <h2>Skills and certifications</h2>
+    <div class="cards">
+      <div class="card reveal"><h3>Finance</h3><p>Valuation, financial due diligence, financial statement analysis, business forecasting, ratio analysis, tax compliance</p></div>
+      <div class="card reveal"><h3>Analytics</h3><p>Python (pandas, statsmodels), R, JMP, SQL (basic)</p></div>
+      <div class="card reveal"><h3>Reporting</h3><p>Advanced Excel, Power BI, Tableau, PowerPoint, Tally ERP 9</p></div>
+      <div class="card reveal"><h3>Certifications</h3><p>Investment Risk Management and Business Analysis &amp; Process Management (Coursera, 2026); Power BI Workshop (OfficeMaster, 2024)</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Journey</p>
+    <h2>Education and leadership</h2>
+    <div class="time reveal">
+      <div><p class="meta">2025 to 2027</p><strong>MBA Finance (Analytics Minor), PES University</strong></div>
+      <div><p class="meta">Campus</p><strong>Operations Team, Finfusion</strong><br>Supported workshops and paper trading for 200+ participants</div>
+      <div><p class="meta">2022 to 2023</p><strong>NSS Rural Development Volunteer</strong><br>Household surveys in a 50-member team</div>
+      <div><p class="meta">2024</p><strong>B.Com, AMEs Degree College, Raichur</strong><br>CGPA 8.4/10</div>
+    </div>
+  </section>
+
+  <div class="cta reveal" id="contact">
+    <h2>Let's talk.</h2>
+    <p class="meta">English · Telugu · Kannada · Hindi</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:gnitish7271@gmail.com">gnitish7271@gmail.com</a>
+      <a class="btn" href="https://github.com/Nitish-g7271">GitHub profile</a>
+    </div>
+  </div>
+</main>
+<footer>G Nitish · Bengaluru</footer>
+
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  // scroll progress
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    $('bar').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  }, { passive: true });
+
+  // reveal on scroll and count up
+  function count(el) {
+    const end = +el.dataset.count, start = performance.now();
+    (function step(now) {
+      const p = Math.min(Math.max((now - start) / 1400, 0), 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+  if ('IntersectionObserver' in window && !still) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(count);
+      io.unobserve(e.target);
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+
+  document.querySelectorAll('.case').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', e.clientX - r.left + 'px');
+    c.style.setProperty('--y', e.clientY - r.top + 'px');
+  }));
+
+  // DCF: five years of growth, then a Gordon growth terminal value
+  function dcf(f, g, w, t) {
+    let pv = 0, cf = f;
+    for (let y = 1; y <= 5; y++) { cf *= 1 + g; pv += cf / Math.pow(1 + w, y); }
+    const tv = cf * (1 + t) / (w - t) / Math.pow(1 + w, 5);
+    return { ev: pv + tv, tv };
+  }
+  const money = v => Math.round(v).toLocaleString('en-IN');
+  function draw() {
+    const f = +$('f').value, g = +$('g').value, w = +$('w').value, t = +$('t').value;
+    $('o-f').textContent = money(f);
+    $('o-g').textContent = g + '%';
+    $('o-w').textContent = w + '%';
+    $('o-t').textContent = t + '%';
+    const r = dcf(f, g / 100, w / 100, t / 100);
+    $('ev').textContent = '₹' + money(r.ev) + ' cr';
+    $('share').textContent = 'Terminal value is ' + Math.round(r.tv / r.ev * 100) + '% of the total.';
+    const ws = [-1, -0.5, 0, 0.5, 1].map(d => w + d), ts = [-1, -0.5, 0, 0.5, 1].map(d => t + d);
+    const vals = ws.map(a => ts.map(b => dcf(f, g / 100, a / 100, b / 100).ev));
+    const lo = Math.min(...vals.flat()), hi = Math.max(...vals.flat());
+    $('grid').innerHTML = '<tr><th>WACC / g</th>' + ts.map(b => '<th>' + b + '%</th>').join('') + '</tr>' +
+      ws.map((a, i) => '<tr><th>' + a + '%</th>' + vals[i].map((v, j) =>
+        '<td class="' + (i === 2 && j === 2 ? 'now' : '') + '" style="background:rgba(62,224,184,' + (0.04 + 0.32 * (v - lo) / (hi - lo)).toFixed(2) + ')">' + money(v) + '</td>').join('') + '</tr>').join('');
+  }
+  ['f', 'g', 'w', 't'].forEach(id => $(id).addEventListener('input', draw));
+  draw();
+
+  // decorative network behind the headline
+  const c = $('net'), x = c.getContext('2d');
+  let W, H, pts = [], mouse = null, visible = true;
+  function size() {
+    const d = devicePixelRatio || 1;
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    pts = Array.from({ length: Math.min(90, Math.round(W * H / 13000)) }, () =>
+      ({ x: Math.random() * W, y: Math.random() * H, a: (Math.random() - .5) * .35, b: (Math.random() - .5) * .35 }));
+  }
+  function frame() {
+    x.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      if (!still) { p.x += p.a; p.y += p.b; }
+      if (p.x < 0 || p.x > W) p.a *= -1;
+      if (p.y < 0 || p.y > H) p.b *= -1;
+      x.fillStyle = 'rgba(62,224,184,.55)';
+      x.beginPath(); x.arc(p.x, p.y, 1.6, 0, 7); x.fill();
+      for (const q of mouse ? pts.concat(mouse) : pts) {
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 130) {
+          x.strokeStyle = 'rgba(108,140,255,' + (1 - d / 130) * .3 + ')';
+          x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
+        }
+      }
+    }
+    if (!still && visible) requestAnimationFrame(frame);
+  }
+  size(); frame();
+  addEventListener('resize', () => { size(); if (still) frame(); });
+  c.parentElement.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  c.parentElement.addEventListener('pointerleave', () => mouse = null);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+    const was = visible; visible = e.isIntersecting;
+    if (visible && !was && !still) frame();
+  }).observe(c);
+})();
+</script>
+</body>
+</html>
